@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velvet Hearts — Signature Love Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <header class="top-bar glass">
+      <div class="brand">
+        <span class="brand-icon">❤</span>
+        <div>
+          <h1>Velvet Hearts</h1>
+          <p>Signature Love Suite</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel glass form-panel">
+        <h2>Premium Compatibility Studio</h2>
+        <p class="sub">Personalized compatibility with chemistry profile, timeline, and keepsakes.</p>
+
+        <form id="love-form" novalidate>
+          <div class="grid-2">
+            <label>
+              Your Name
+              <input id="name-a" type="text" maxlength="40" placeholder="e.g. Alex" required />
+            </label>
+            <label>
+              Partner Name
+              <input id="name-b" type="text" maxlength="40" placeholder="e.g. Jamie" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Your Birthday (optional)
+              <input id="dob-a" type="date" />
+            </label>
+            <label>
+              Partner Birthday (optional)
+              <input id="dob-b" type="date" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Vibe
+              <select id="vibe">
+                <option value="balanced">Balanced</option>
+                <option value="passionate">Passionate</option>
+                <option value="playful">Playful</option>
+                <option value="calm">Calm</option>
+              </select>
+            </label>
+            <label>
+              Relationship Goal
+              <select id="goal">
+                <option value="fun">Fun & Adventure</option>
+                <option value="growth">Growth & Support</option>
+                <option value="longterm">Long-term Commitment</option>
+                <option value="soul">Soulmate Journey</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">Calculate Love</button>
+            <button class="secondary" id="random-fill" type="button">Try Random Pair</button>
+            <button class="secondary" id="shuffle-vibe" type="button">Shuffle Mood</button>
+          </div>
+          <p id="form-error" class="error" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel glass result-panel" id="result-panel" aria-live="polite">
+        <div class="score-wrap">
+          <svg class="ring" viewBox="0 0 220 220" role="img" aria-label="Compatibility score">
+            <circle class="ring-bg" cx="110" cy="110" r="95"></circle>
+            <circle class="ring-progress" cx="110" cy="110" r="95"></circle>
+          </svg>
+          <div class="score-center">
+            <span id="score-value">0%</span>
+            <small id="score-label">Awaiting calculation</small>
+          </div>
+        </div>
+
+        <h3 id="pair-name">You + Partner</h3>
+        <p id="result-message" class="message">Ready when you are. Let the hearts decide.</p>
+
+        <div class="chips" id="insight-chips"></div>
+
+        <div class="stats-grid" id="stats-grid">
+          <article>
+            <p>Communication</p>
+            <strong id="stat-comm">--</strong>
+          </article>
+          <article>
+            <p>Trust</p>
+            <strong id="stat-trust">--</strong>
+          </article>
+          <article>
+            <p>Spark</p>
+            <strong id="stat-spark">--</strong>
+          </article>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+
+        <div class="actions">
+          <button id="copy-result" class="secondary" type="button">Copy Result</button>
+          <button id="save-result" class="secondary" type="button">Save to History</button>
+          <button id="share-link" class="secondary" type="button">Share Link</button>
+        </div>
+      </section>
+
+      <section class="panel glass extras-panel">
+        <h2>Daily Love Guidance</h2>
+        <p id="daily-tip" class="message">Calculate once to unlock your premium daily tip.</p>
+      </section>
+
+      <section class="panel glass history-panel">
+        <div class="history-head">
+          <h2>Saved History</h2>
+          <button id="clear-history" class="text-btn" type="button">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <template id="history-item-template">
+      <li class="history-item">
+        <div>
+          <strong class="names"></strong>
+          <p class="meta"></p>
+        </div>
+        <span class="badge"></span>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
